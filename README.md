@@ -16,12 +16,13 @@ didn't go the way a pitch deck would want).
 
 ## Why this, not just a deepfake classifier
 
-A standalone deepfake detector would be too close to a smaller version of
-HTX's own named tool, Alchemix. This project's actual contribution is the
-fusion logic and an honest ablation asking whether combining two signals
-helps over either alone - real scams (e.g. the 2024 Arup deepfake-video-
-call fraud, US$25.6M) combine synthetic media *with* social-engineering
-language, so checking only one signal misses the combination. See
+A standalone deepfake detector is a well-covered, largely commoditized
+problem (many pretrained models and benchmarks already exist for it).
+This project's actual contribution is the fusion logic and an honest
+ablation asking whether combining two signals helps over either alone -
+real scams (e.g. the 2024 Arup deepfake-video-call fraud, US$25.6M)
+combine synthetic media *with* social-engineering language, so checking
+only one signal misses the combination. See
 [docs/DESIGN.md](docs/DESIGN.md#why-not-just-a-deepfake-classifier) for
 the full reasoning, and
 [#how-this-differs-from-readformeleh](docs/DESIGN.md#how-this-differs-from-readformeleh-both-use-vision-but-for-different-things)
@@ -63,16 +64,15 @@ cross-generator generalization gap, not a bug). Reported honestly rather
 than tuned away. Full root-cause analysis and what I'd change in
 [docs/DESIGN.md](docs/DESIGN.md#ablation-results-the-honest-headline).
 
-## Relevance to HTX
+## Design principles: AI safety and governance
 
 The forced tool-use + `temperature=0` mechanics (shared via `lehcore`
 with readformeleh and checkformeleh) and the deterministic, no-LLM-judge
-eval harness are the same engineering discipline HTX's own AI programme
-names explicitly - "AI Central" governance/assurance, and "AI safety and
-security" as a stated AI R&D focus area. This project sits on the
-citizen-facing, preventive side of a problem HTX's institutional tools
-(Alchemix, and Digital & Information Forensics more broadly) address from
-the investigator side.
+eval harness reflect a broader practice: safety-critical decisions in an
+LLM pipeline should be structured, evaluated, and auditable, not left to
+free-text prompting. This project sits on the citizen-facing, preventive
+side of the scam problem, rather than the after-the-fact investigation
+side.
 
 ## Vision: one senior-protection toolkit, not three disconnected tools
 
@@ -97,9 +97,10 @@ discipline from day one, not a rewrite.
 ## Sovereignty
 
 Uses the Anthropic API directly for the language signal (the visual
-signal is already local/on-device). HTX's own 2026 direction treats
-sovereign AI as "non-negotiable" for public safety data. For a personal
-portfolio project (no real user data at rest - uploaded images are
+signal is already local/on-device). Public-safety and other regulated
+deployments increasingly treat on-prem/air-gapped ("sovereign") AI as a
+hard requirement. For a personal portfolio project (no real user data at
+rest - uploaded images are
 session-scoped temp files, never persisted), a managed API is the right
 cost/speed tradeoff. A real institutional deployment would swap the
 Claude API call for a locally-hosted open-weight model behind the same

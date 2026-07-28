@@ -23,19 +23,18 @@ misses that combination.
 ## Why not just a deepfake classifier
 
 An early version of this project was scoped as a standalone deepfake
-detector. That's too close to a smaller version of HTX's own named tool,
-Alchemix (Sensors & Sensemaking), which does exactly that. The pivot: this
-project's actual contribution isn't a better classifier, it's the fusion
-logic and the honest ablation study asking whether combining two signals
-actually helps over either alone - see [Ablation results](#ablation-results-the-honest-headline)
-below, including a result that didn't go the way a marketing pitch would
-want.
+detector. Standalone deepfake classifiers are a well-covered, largely
+commoditized problem space - plenty of pretrained models and benchmarks
+already exist. The pivot: this project's actual contribution isn't a
+better classifier, it's the fusion logic and the honest ablation study
+asking whether combining two signals actually helps over either alone -
+see [Ablation results](#ablation-results-the-honest-headline) below,
+including a result that didn't go the way a marketing pitch would want.
 
-This also complements rather than duplicates Alchemix in a second way:
-Alchemix is presumably institutional/investigator-facing tooling (HTX
-builds it for the Home Team). isitrealah sits on the citizen-facing,
-preventive side of the identical problem - helping the person who just
-received a suspicious screenshot, before anything happens, not after.
+It's also deliberately positioned on the citizen-facing, preventive side
+of the scam problem - helping the person who just received a suspicious
+screenshot, before anything happens, rather than institutional/
+investigator-facing tooling that triages evidence after the fact.
 
 ## How this differs from readformeleh (both use vision, but for different things)
 
