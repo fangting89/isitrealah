@@ -39,7 +39,8 @@ DISCLAIMER = (
 )
 
 st.set_page_config(page_title="isitrealah", page_icon="🔍")
-st.title("isitrealah")
+st.title("AI-Content & Scam-Risk Checker")
+st.caption("isitrealah")
 st.caption(
     "Upload a screenshot you're unsure about - is the image itself real, "
     "and does the accompanying message show scam-like patterns?"
