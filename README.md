@@ -1,6 +1,6 @@
 # AI-Content & Scam-Risk Checker
 
-**isitrealah** — Fuses a visual-authenticity signal (is this image AI-generated or
+**isitrealah:** Fuses a visual-authenticity signal (is this image AI-generated or
 manipulated?) with a language/behavioral signal (does the accompanying
 message show scam-like patterns - urgency, secrecy requests, authority
 impersonation, money requests?) into one risk assessment for a screenshot
