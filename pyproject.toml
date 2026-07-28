@@ -1,0 +1,41 @@
+[project]
+name = "isitrealah"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40",
+    "python-dotenv>=1.0",
+    "pillow>=10.4",
+    "streamlit>=1.60.0",
+    "transformers>=4.40",
+    "torch>=2.0",
+    "lehcore",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=3.8",
+    "ruff>=0.6",
+    "pytest>=8.3",
+    "datasets>=2.19",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+# CPU-only torch: inference only (a pretrained classifier, no training),
+# and the default PyPI torch wheel bundles CUDA and is several times
+# larger, easily enough to blow past Streamlit Community Cloud's 1 GB
+# free-tier memory limit for something never used - same reasoning as
+# checkformeleh's identical pin.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'darwin'" },
+]
+lehcore = { git = "https://github.com/fangting89/lehcore" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
