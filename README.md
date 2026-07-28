@@ -84,8 +84,8 @@ seniors are vulnerable:
 | Need | Status | Evidence |
 |---|---|---|
 | Authenticity (AI content, scams) | Built - isitrealah | 15% of scam victims now 65+, nearly doubled in a year, S$37,053 average loss ([source](https://theonlinecitizen.com/2026/05/07/seniors-aged-65-and-above-made-up-15-of-scam-victims-in-2025-losing-s-37-000-on-average)) |
-| Comprehension (official mail) | Built - readformeleh | Government-impersonation is seniors' top scam vector |
-| Access (support schemes) | Built - checkformeleh | Schemes scattered across fragmented gov sites |
+| Comprehension (official mail) | Built - [readformeleh](https://github.com/fangting89/readformeleh) | Government-impersonation is seniors' top scam vector |
+| Access (support schemes) | Built - [checkformeleh](https://github.com/fangting89/checkformeleh) | Schemes scattered across fragmented gov sites |
 | Social connection (loneliness) | Named next module | 1 in 3 seniors feel lonely most of the time ([MOH](https://www.moh.gov.sg/newsroom/addressing-loneliness-and-psychological-distress-among-seniors-living-alone/)) |
 
 Possible only because the forced tool-use gate mechanics underneath all
